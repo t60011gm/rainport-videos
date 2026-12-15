@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e14">
+<title>雨港夜遞｜歷代實機影片</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#080e14;color:#f3f6f8;font:16px/1.5 system-ui,sans-serif;max-width:1440px;padding:0 4vw 4vh;color-scheme:dark}
+header,footer,nav,.item,.heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:24px 0;border-bottom:1px solid #334046;margin-bottom:28px}strong{font-size:22px;letter-spacing:.08em}
+strong:before{content:"";display:inline-block;background:repeating-linear-gradient(90deg,#ffcc63 0 5px,transparent 5px 8px);width:22px;height:18px;transform:skew(-20deg);margin-right:12px}
+a{color:#aeddd7;text-decoration:none}a:hover{color:#fff}a:focus-visible{outline:2px solid #ffcc63}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,26%);gap:32px}
+video{width:100%;aspect-ratio:16/9;display:block;background:#000;max-height:68dvh}
+h1{font-size:clamp(22px,3.2vw,40px);line-height:1.25;margin:10px 0 16px}
+footer{flex-wrap:wrap;font-size:14px;border-top:1px solid #334046;padding:14px 0}
+small,time,em{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.06em}small,em{color:#ffcc63}time{color:#9eaeb8}
+.heading{padding:0 10px 14px;font-size:17px}#list{overflow:auto;max-height:72dvh;scrollbar-color:#34535e #101921}
+.item{display:grid;grid-template-columns:38px 1fr auto;background:#101921;color:#e3ecee;padding:13px 12px;gap:5px;font-size:15px;border-bottom:1px solid #213440}
+.item:hover{background:#192c38}.item[aria-current]{background:#243731;box-shadow:inset 3px 0 #ffcc63;color:#ffda8b}
+#meta{display:block;margin-top:23px}#error{color:#ffcd73}nav{font-size:14px}
+@media(max-width:850px){main{display:block}header{margin:0 0 16px;padding:16px 0}aside{margin-top:18px}#list{max-height:50dvh}.item{padding:14px}strong{font-size:18px}#meta{margin-top:16px}}
+@media(orientation:landscape) and (max-height:540px){header{display:none}main{display:block}video{height:100dvh;max-height:100dvh}}
+</style>
+<header><strong>雨港夜遞</strong><nav><a href="https://neon-offline-rainport.jackylin.chatgpt.site/">進入遊戲 ↗</a></nav></header>
+<main>
+<section><video controls playsinline preload="metadata" aria-label="實機影片"></video>
+<p id="error" role="alert" hidden>影片未能載入，請重新整理或使用下方的 MP4 下載連結。</p>
+<small id="meta"></small><h1></h1>
+<footer><a id="play"></a><a id="compare" hidden>實機對照 ↗</a><a id="save" download>下載 MP4 ↓</a></footer></section>
+<aside><div class="heading"><b>歷代影片</b><small>34 FILMS</small></div><div id="list"></div></aside>
+</main>
+<script src="films.js"></script>
+<script>
+const $=s=>document.querySelector(s),code=n=>'V'+String(n).padStart(2,'0'),base='https://neon-offline-rainport.jackylin.chatgpt.site/';
+const film=films.find(x=>x.v===Number(new URLSearchParams(location.search).get('v')))||films[0],n=film.v;
+document.title=film.title+'｜雨港夜遞 '+code(n);
+$('h1').textContent=film.title;
+$('#meta').textContent=code(n)+'　/　'+(n<3?'預告片':'實機影片')+'　·　'+film.time;
+const src=code(n).toLowerCase()+'.mp4',player=$('video');
+player.onerror=()=>$('#error').hidden=false;
+player.src=src+'#t=0.1';player.setAttribute('aria-label',film.title);
+$('#save').href=src;$('#save').download='Rainport-'+code(n)+'.mp4';
+$('#play').href=base+(n===1?'classic':'v'+n)+'/';$('#play').textContent='遊玩第 '+n+' 版 ↗';
+if(n===18||n>=20){$('#compare').hidden=false;$('#compare').href=base+(n===18?'comparison':'compare'+n)+'/'}
+for(const f of films){
+ const a=document.createElement('a');a.className='item';a.href='?v='+f.v;
+ a.innerHTML='<em></em><span></span><time></time>';
+ a.firstChild.textContent=code(f.v);a.children[1].textContent=f.title;a.lastChild.textContent=f.time;
+ if(n===f.v)a.setAttribute('aria-current','page');$('#list').append(a)
+}
+const list=$('#list');list.scrollTop=$('[aria-current]').offsetTop-list.offsetTop-60;
+</script>
+</html>
