@@ -31,7 +31,7 @@ small,time,em{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.06em}smal
 <footer><a id="play"></a><a id="compare" hidden>實機對照 ↗</a><a id="save" download>下載 MP4 ↓</a></footer></section>
 <aside><div class="heading"><b>歷代影片</b><small id="total"></small></div><div id="list"></div></aside>
 </main>
-<script src="films.js?v=54"></script>
+<script src="films.js?v=64"></script>
 <script>
 const $=s=>document.querySelector(s),code=n=>'V'+String(n).padStart(2,'0'),base='https://neon-offline-rainport.jackylin.chatgpt.site/';
 const key=x=>x.key||String(x.v),selected=new URLSearchParams(location.search).get('v');
@@ -39,12 +39,13 @@ const film=films.find(x=>key(x)===selected)||films[0],n=film.v;
 $('#total').textContent=films.length+' FILMS';
 document.title=film.title+'｜雨港夜遞 '+code(n);
 $('h1').textContent=film.title;
-$('#meta').textContent=code(n)+'　/　'+(n<3?'預告片':n===54?'Chrome 手機觸控模擬':n>35?'無聲實機展示':'實機影片')+'　·　'+film.time;
+$('#meta').textContent=code(n)+'　/　'+(n<3?'預告片':n===64?'實機攝影・原創配樂':n===54?'Chrome 手機觸控模擬':n>35?'無聲實機展示':'實機影片')+'　·　'+film.time;
 const src='v'+key(film).padStart(2,'0')+'.mp4',player=$('video');
 player.onerror=()=>$('#error').hidden=false;
+if(n===64)player.poster='v64.jpg';
 player.src=src+'#t=0.1';player.setAttribute('aria-label',film.title);
 $('#save').href=src;$('#save').download='Rainport-'+src;
-$('#play').href=n===54?base:base+(n===1?'classic':'v'+n)+'/';$('#play').textContent='遊玩第 '+n+' 版 ↗';
+$('#play').href=n>=54?base:base+(n===1?'classic':'v'+n)+'/';$('#play').textContent=n===64?'遊玩公開版 ↗':'遊玩第 '+n+' 版 ↗';
 if(n===18||(n>=20&&n<=39)){$('#compare').hidden=false;$('#compare').href=base+(n===18?'comparison':'compare'+n)+'/'}
 for(const f of films){
  const a=document.createElement('a');a.className='item';a.href='?v='+key(f);
